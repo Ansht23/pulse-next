@@ -1,0 +1,154 @@
+.demo {
+  font:
+    15px/1.5 Arial,
+    sans-serif;
+  min-height: 460px;
+  padding: 5%;
+  box-sizing: border-box;
+  container-type: inline-size;
+}
+.demo * {
+  box-sizing: border-box;
+}
+.demo header,
+.demo footer,
+.demo button,
+.demo form,
+.metrics {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.demo header {
+  font-size: 22px;
+  font-weight: 700;
+  border-bottom: 1px solid #8884;
+  padding-bottom: 16px;
+}
+.demo small {
+  font: 14px Arial;
+  opacity: 0.7;
+}
+.demo button,
+.demo input,
+.demo select {
+  cursor: pointer;
+  border: 1px solid #8885;
+  border-radius: 9px;
+  color: inherit;
+  background: transparent;
+  padding: 8px 13px;
+  font: 14px Arial;
+}
+.demo button:hover {
+  opacity: 0.75;
+}
+.demo input {
+  width: 0;
+  flex: 1;
+  cursor: text;
+}
+.demo form,
+.metrics {
+  margin: 22px 0;
+}
+.demo header button,
+.metrics select,
+.relay footer button:last-child {
+  margin-left: auto;
+}
+.demo footer span {
+  margin-right: auto;
+}
+.demo footer {
+  padding: 8px 0;
+}
+.demo h3 {
+  font-size: 18px;
+  margin: 20px 0 6px;
+}
+.pulse {
+  background: #151722;
+  color: #f4f6ff;
+}
+.pulse button {
+  background: #b7adff;
+  color: #171619;
+}
+.pulse select {
+  background: #222331;
+}
+.metrics {
+  gap: 10%;
+  color: #c3c6dd;
+}
+.metrics strong {
+  display: block;
+  font-size: clamp(20px, 6cqw, 38px);
+  color: white;
+}
+.chart {
+  height: 150px;
+  display: flex;
+  align-items: end;
+  gap: 2%;
+  background: repeating-linear-gradient(#ffffff16 0 1px, transparent 1px 37px);
+}
+.chart div {
+  flex: 1;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(#b8afff, #7160df);
+  transition: height 0.3s;
+}
+.chart div:hover,
+.chart div:last-child {
+  background: #cfff92;
+}
+.prints,
+.lanes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4%;
+}
+@container (max-width:470px) {
+  .lanes {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .prints {
+    grid-template-columns: 1fr 1fr;
+  }
+  .metrics {
+    gap: 4%;
+  }
+  .demo button,
+  .demo select {
+    padding: 8px;
+  }
+  .demo small {
+    font-size: 12px;
+  }
+  .demo form {
+    gap: 4px;
+  }
+}
+
+body {
+  background: #26263c;
+  margin: 0;
+  padding: 5vw 2vw;
+  font: 16px Arial;
+}
+main {
+  max-width: 860px;
+  margin: auto;
+  background: white;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px #0002;
+}
+p {
+  padding: 12px;
+  margin: 0;
+  text-align: center;
+}
