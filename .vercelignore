@@ -1,0 +1,4 @@
+*.sqlite*
+.env*
+preview.png
+README.md

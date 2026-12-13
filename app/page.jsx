@@ -1,7 +1,9 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import Product from "./Product";
+const storageKey = "pulse-v1";
 function useData(seed) {
+  const inBrowser = useRef(false);
   const [data, set] = useState(seed);
   const queue = useRef(Promise.resolve());
   const [status, report] = useState("Loading…");
@@ -10,7 +12,10 @@ function useData(seed) {
     fetch("/api/state")
       .then(async (res) => {
         if (!res.ok) throw Error();
-        const saved = await res.json();
+        inBrowser.current = res.headers.get("X-Demo-Storage") === "browser";
+        const saved = inBrowser.current
+          ? JSON.parse(localStorage.getItem(storageKey))
+          : await res.json();
         if (current) {
           set(saved ?? seed);
           report("");
@@ -34,6 +39,8 @@ function useData(seed) {
           body: JSON.stringify(next),
         });
         if (!res.ok) throw Error();
+        if (inBrowser.current)
+          localStorage.setItem(storageKey, JSON.stringify(next));
       })
       .catch(() => report("Save failed. Refresh to restore saved data."));
   }

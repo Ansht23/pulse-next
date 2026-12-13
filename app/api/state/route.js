@@ -2,6 +2,8 @@ import { DatabaseSync } from "node:sqlite";
 import { randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
 const key = "pulse_session";
+const browserStorage =
+  process.env.VERCEL === "1" || process.env.DEMO_STORAGE === "browser";
 function db() {
   const conn = new DatabaseSync("pulse.sqlite");
   conn.exec(
@@ -10,6 +12,13 @@ function db() {
   return conn;
 }
 export async function GET() {
+  if (browserStorage)
+    return Response.json(null, {
+      headers: {
+        "Cache-Control": "private, no-store",
+        "X-Demo-Storage": "browser",
+      },
+    });
   const jar = await cookies();
   let id = jar.get(key)?.value;
   if (!id) {
@@ -36,7 +45,10 @@ export async function GET() {
 }
 export async function PUT(req) {
   const id = (await cookies()).get(key)?.value;
-  if (!id || req.headers.get("content-type") !== "application/json")
+  if (
+    (!id && !browserStorage) ||
+    req.headers.get("content-type") !== "application/json"
+  )
     return new Response(null, { status: 403 });
   const v = await req.json().catch(() => null);
   if (
@@ -58,6 +70,7 @@ export async function PUT(req) {
     JSON.stringify(v).length > 100000
   )
     return new Response(null, { status: 400 });
+  if (browserStorage) return new Response(null, { status: 204 });
   const conn = db();
   try {
     conn
