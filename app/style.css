@@ -152,3 +152,21 @@ p {
   margin: 0;
   text-align: center;
 }
+
+main > [role="status"] {
+  min-height: 24px;
+  font: 14px/24px system-ui;
+  text-align: center;
+}
+main > [role="status"] button {
+  font: inherit;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+main [inert] {
+  opacity: 0.55;
+  pointer-events: none;
+}
